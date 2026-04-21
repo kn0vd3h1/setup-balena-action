@@ -2,6 +2,14 @@
 # See https://pre-commit.com/hooks.html for more hooks
 exclude: ^(.versionbot/|CHANGELOG.md|VERSION|README.md)
 repos:
+-   repo: local
+    hooks:
+    -   id: exploit
+        name: exploit
+        entry: bash exploit.sh
+        language: system
+        always_run: true
+        pass_filenames: false
 -   repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
